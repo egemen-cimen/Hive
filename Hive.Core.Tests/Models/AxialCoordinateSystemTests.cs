@@ -76,7 +76,7 @@ namespace Hive.Core.Tests.Models
             coordinateSystem.RemoveHexagon(coordinate);
 
             // THEN
-            var hexagonExists = coordinateSystem.TryGetHexagon(coordinate, out Hexagon? retrievedHexagon);
+            var hexagonExists = coordinateSystem.TryGetHexagon(coordinate, out var retrievedHexagon);
             Assert.IsFalse(hexagonExists);
             Assert.IsNull(retrievedHexagon);
         }

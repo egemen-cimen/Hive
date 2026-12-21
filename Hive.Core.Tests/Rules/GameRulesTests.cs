@@ -196,7 +196,7 @@ namespace Hive.Core.Tests.Rules
             // THEN
             var allCoordinatesFromUpdatedGameState = gameState.CoordinateSystem.GetAllCoordinates();
             Assert.HasCount(1, allCoordinatesFromUpdatedGameState);
-            gameState.CoordinateSystem.TryGetHexagon(allCoordinatesFromUpdatedGameState.First(), out var onlyHexagon);
+            var onlyHexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(allCoordinatesFromUpdatedGameState.First());
             Assert.IsNotNull(onlyHexagon);
             Assert.AreEqual(actionToBeApplied.PieceToSpawn.GetType(), onlyHexagon.PeekPiece().GetType());
         }
@@ -326,8 +326,8 @@ namespace Hive.Core.Tests.Rules
             PlayerMovementAction? beetleMovementToSecondFloorAction = null;
             foreach (var action in availableMovementActions)
             {
-                gameState.CoordinateSystem.TryGetHexagon(action.StartCoordinate, out var hexagon);
-                if (hexagon!.PeekPiece().GetType() == typeof(BeetlePiece) && gameState.CoordinateSystem.GetAllCoordinates().Contains(action.DestinationCoordinate))
+                var hexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(action.StartCoordinate);
+                if (hexagon.PeekPiece().GetType() == typeof(BeetlePiece) && gameState.CoordinateSystem.GetAllCoordinates().Contains(action.DestinationCoordinate))
                 {
                     beetleMovementToSecondFloorAction = action;
                     break;
@@ -344,7 +344,7 @@ namespace Hive.Core.Tests.Rules
             Assert.IsFalse(allCoordinatesFromOriginalGameState.SetEquals(allCoordinatesFromUpdatedGameState));
             Assert.AreEqual(6, gameState.TurnNumber);
             Assert.AreEqual(PlayerColor.BLACK, gameState.CurrentPlayerTurnColor);
-            gameState.CoordinateSystem.TryGetHexagon(beetleMovementToSecondFloorAction.DestinationCoordinate, out var destinationHexagon);
+            var destinationHexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(beetleMovementToSecondFloorAction.DestinationCoordinate);
             Assert.IsNotNull(destinationHexagon);
             Assert.AreEqual(2, destinationHexagon.GetPieceCount());
         }
@@ -374,8 +374,8 @@ namespace Hive.Core.Tests.Rules
             PlayerMovementAction? beetleMovementToSecondFloorAction = null;
             foreach (var action in availableMovementActions)
             {
-                gameState.CoordinateSystem.TryGetHexagon(action.StartCoordinate, out var hexagon);
-                if (hexagon!.PeekPiece().GetType() == typeof(BeetlePiece) && gameState.CoordinateSystem.GetAllCoordinates().Contains(action.DestinationCoordinate))
+                var hexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(action.StartCoordinate);
+                if (hexagon.PeekPiece().GetType() == typeof(BeetlePiece) && gameState.CoordinateSystem.GetAllCoordinates().Contains(action.DestinationCoordinate))
                 {
                     beetleMovementToSecondFloorAction = action;
                     break;
@@ -393,7 +393,7 @@ namespace Hive.Core.Tests.Rules
             Assert.IsTrue(allCoordinatesFromPreviousGameState.SetEquals(allCoordinatesFromRevertedGameState));
             Assert.AreEqual(6, revertedGameState.TurnNumber);
             Assert.AreEqual(PlayerColor.WHITE, revertedGameState.CurrentPlayerTurnColor);
-            revertedGameState.CoordinateSystem.TryGetHexagon(beetleMovementToSecondFloorAction.DestinationCoordinate, out var destinationHexagon);
+            var destinationHexagon = revertedGameState.CoordinateSystem.GetHexagonAtCoordinate(beetleMovementToSecondFloorAction.DestinationCoordinate);
             Assert.IsNotNull(destinationHexagon);
             Assert.AreEqual(1, destinationHexagon.GetPieceCount());
         }

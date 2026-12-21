@@ -71,9 +71,9 @@ namespace Hive.Core.Rules
                 var allCoordinates = coordinateSystem.GetAllCoordinates();
                 foreach (var populatedCoordinate in allCoordinates)
                 {
-                    coordinateSystem.TryGetHexagon(populatedCoordinate, out var hexagon);
+                    var hexagon = coordinateSystem.GetHexagonAtCoordinate(populatedCoordinate);
 
-                    var allHexagonPieces = hexagon!.GetAllPieces();
+                    var allHexagonPieces = hexagon.GetAllPieces();
                     foreach (var piece in allHexagonPieces)
                     {
                         if (piece.Color != playerTurnColor)

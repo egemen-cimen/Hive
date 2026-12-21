@@ -21,9 +21,9 @@ namespace Hive.Core.Rules
                 return commonMovementValidation;
             }
 
-            coordinateSystem.TryGetHexagon(startCoordinate, out var startHexagon);
+            var startHexagon = coordinateSystem.GetHexagonAtCoordinate(startCoordinate);
             // Subtract beetle's height for the start height.
-            var startHeight = startHexagon!.GetPieceCount() - 1;
+            var startHeight = startHexagon.GetPieceCount() - 1;
 
             var destinationHeight = 0;
             var destinationHexagonExists = false;

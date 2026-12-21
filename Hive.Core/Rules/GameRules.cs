@@ -91,8 +91,8 @@ namespace Hive.Core.Rules
             (int, int) movementCoordinate
             )
         {
-            gameState.CoordinateSystem.TryGetHexagon(movementCoordinate, out var populatedHexagon);
-            var piece = populatedHexagon!.PeekPiece();
+            var populatedHexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(movementCoordinate);
+            var piece = populatedHexagon.PeekPiece();
             _movementRules.TryGetValue(piece.GetType(), out var movementRules);
             var availableDestinations = movementRules!.GetAllAvailablePieceMovements(gameState.CoordinateSystem, movementCoordinate, gameState.CurrentPlayerTurnColor);
 
@@ -217,8 +217,8 @@ namespace Hive.Core.Rules
             else if (playerAction.GetType() == typeof(PlayerMovementAction))
             {
                 var movementAction = (PlayerMovementAction)playerAction;
-                gameState.CoordinateSystem.TryGetHexagon(movementAction.StartCoordinate, out var startHexagon);
-                var pieceToMove = startHexagon!.PeekPiece();
+                var startHexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(movementAction.StartCoordinate);
+                var pieceToMove = startHexagon.PeekPiece();
 
                 _movementRules.TryGetValue(pieceToMove.GetType(), out var movementRules);
 
@@ -255,8 +255,8 @@ namespace Hive.Core.Rules
             {
                 var spawnAction = (PlayerSpawnAction)playerAction;
 
-                gameState.CoordinateSystem.TryGetHexagon(spawnAction.DestinationCoordinate, out var hexagonToBeRemoved);
-                hexagonToBeRemoved!.PopPiece();
+                var hexagonToBeRemoved = gameState.CoordinateSystem.GetHexagonAtCoordinate(spawnAction.DestinationCoordinate);
+                hexagonToBeRemoved.PopPiece();
                 gameState.CoordinateSystem.RemoveHexagon(spawnAction.DestinationCoordinate);
                 gameState.DecrementTurnCounter();
 
@@ -283,9 +283,9 @@ namespace Hive.Core.Rules
             (int column, int row) destinationCoordinate
             )
         {
-            coordinateSystem.TryGetHexagon(startCoordinate, out var startHexagon);
+            var startHexagon = coordinateSystem.GetHexagonAtCoordinate(startCoordinate);
 
-            var pieceToMove = startHexagon!.PeekPiece();
+            var pieceToMove = startHexagon.PeekPiece();
             if (!coordinateSystem.TryGetHexagon(destinationCoordinate, out var destinationHexagon))
             {
                 destinationHexagon = new Hexagon();

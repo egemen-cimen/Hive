@@ -32,10 +32,9 @@
             var neighbors = new List<Hexagon>();
             foreach (var direction in _adjacentDirections)
             {
-                TryGetHexagon(SumTwoCoordinates(direction, coordinate), out Hexagon? neighborHexagon);
-                if (neighborHexagon != null)
+                if (TryGetHexagon(SumTwoCoordinates(direction, coordinate), out var neighborHexagon))
                 {
-                    neighbors.Add(neighborHexagon);
+                    neighbors.Add(neighborHexagon!);
                 }
             }
 
@@ -49,8 +48,7 @@
             foreach (var direction in _adjacentDirections)
             {
                 var coordinateSum = SumTwoCoordinates(direction, coordinate);
-                TryGetHexagon(coordinateSum, out Hexagon? neighborHexagon);
-                if (neighborHexagon != null)
+                if (TryGetHexagon(coordinateSum, out _))
                 {
                     populatedNeighborCoordinates.Add(coordinateSum);
                 }

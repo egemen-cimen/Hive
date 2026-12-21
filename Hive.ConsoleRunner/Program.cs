@@ -106,14 +106,11 @@ static void PrintGameState(GameState gameState)
     var allCoordinates = gameState.CoordinateSystem.GetAllCoordinates();
     foreach (var coordinate in allCoordinates.OrderBy(c => c.row))
     {
-        gameState.CoordinateSystem.TryGetHexagon(coordinate, out Hexagon? retrievedHexagon);
-        if (retrievedHexagon != null)
+        var retrievedHexagon = gameState.CoordinateSystem.GetHexagonAtCoordinate(coordinate);
+        Console.WriteLine($"{retrievedHexagon.GetColor()} hexagon at ({coordinate.column}, {coordinate.row}) has {retrievedHexagon.GetPieceCount()} piece(s).");
+        foreach (var piece in retrievedHexagon.GetAllPieces())
         {
-            Console.WriteLine($"{retrievedHexagon.GetColor()} hexagon at ({coordinate.column}, {coordinate.row}) has {retrievedHexagon.GetPieceCount()} piece(s).");
-            foreach (var piece in retrievedHexagon.GetAllPieces())
-            {
-                Console.WriteLine($"{piece.Color} {piece.GetPieceName()}");
-            }
+            Console.WriteLine($"{piece.Color} {piece.GetPieceName()}");
         }
     }
 

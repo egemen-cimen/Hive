@@ -160,8 +160,8 @@ namespace Hive.Core.Tests.Rules
                 (( 0,-1), typeof(SpiderPiece)),
                 ((-1, 2), typeof(SpiderPiece))
             ]);
-            coordinateSystem.TryGetHexagon((0, 0), out var hexagon);
-            hexagon!.PushPiece(new BeetlePiece(PlayerColor.WHITE));
+            var hexagon = coordinateSystem.GetHexagonAtCoordinate((0, 0));
+            hexagon.PushPiece(new BeetlePiece(PlayerColor.WHITE));
             var beetleMovementRules = new BeetleMovementRules();
 
             // WHEN
@@ -197,8 +197,8 @@ namespace Hive.Core.Tests.Rules
                 (( 0,-1), typeof(SpiderPiece)),
                 ((-1, 2), typeof(SpiderPiece))
             ]);
-            coordinateSystem.TryGetHexagon((0, 0), out var hexagon);
-            hexagon!.PushPiece(new BeetlePiece(PlayerColor.WHITE));
+            var hexagon = coordinateSystem.GetHexagonAtCoordinate((0, 0));
+            hexagon.PushPiece(new BeetlePiece(PlayerColor.WHITE));
             var beetleMovementRules = new BeetleMovementRules();
             var startCoordinate = (0, 0);
 
@@ -650,10 +650,10 @@ namespace Hive.Core.Tests.Rules
                 (( 0,-1), typeof(QueenPiece)),
                 ((-1, 1), typeof(AntPiece))
             ]);
-            coordinateSystem.TryGetHexagon((1, 0), out var startHexagon);
+            var startHexagon = coordinateSystem.GetHexagonAtCoordinate((1, 0));
             for (var i = 0; i < startHeight; i++)
             {
-                startHexagon!.PushPiece(new BeetlePiece(PlayerColor.WHITE));
+                startHexagon.PushPiece(new BeetlePiece(PlayerColor.WHITE));
             }
 
             var destinationHexagon = new Hexagon();

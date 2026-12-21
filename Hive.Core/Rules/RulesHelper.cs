@@ -9,8 +9,8 @@ namespace Hive.Core.Rules
             var allCoordinates = coordinateSystem.GetAllCoordinates();
             foreach (var populatedCoordinate in allCoordinates)
             {
-                coordinateSystem.TryGetHexagon(populatedCoordinate, out var hexagon);
-                if (hexagon!.GetAllPieces().Any(p => p.Color == playerTurnColor && p is QueenPiece))
+                var hexagon = coordinateSystem.GetHexagonAtCoordinate(populatedCoordinate);
+                if (hexagon.GetAllPieces().Any(p => p.Color == playerTurnColor && p is QueenPiece))
                 {
                     return (true, populatedCoordinate);
                 }
